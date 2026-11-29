@@ -51,12 +51,13 @@ function LanguageSelect() {
 	return (
 		<Select
 			value={i18n.language}
-			onValueChange={(value) => setLocale(value as "zh-CN" | "en")}
+			onValueChange={(value) => setLocale(value as "zh-CN" | "en" | "hu")}
 		>
 			<SelectTrigger className="min-w-28 text-xs" aria-label={t("settings.language")}><SelectValue /></SelectTrigger>
 			<SelectContent align="end">
 				<SelectOption value="zh-CN" label={t("settings.languageOptions.zh-CN")} />
 				<SelectOption value="en" label={t("settings.languageOptions.en")} />
+				<SelectOption value="hu" label={t("settings.languageOptions.hu")} />
 			</SelectContent>
 		</Select>
 	);

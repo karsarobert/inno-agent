@@ -156,7 +156,7 @@ export function SidebarUserMenu({ compact = false }: { compact?: boolean }) {
 		skipUpdateCheck: settingsStore.settings?.ui?.skipUpdateCheck === true,
 	}));
 
-	const currentLanguage = i18n.language === "en" ? "en" : "zh-CN";
+	const currentLanguage = i18n.language === "en" ? "en" : i18n.language === "hu" ? "hu" : "zh-CN";
 
 	const preferenceSections = [
 		{
@@ -165,8 +165,8 @@ export function SidebarUserMenu({ compact = false }: { compact?: boolean }) {
 			label: t("nav.language"),
 			value: t(`settings.languageOptions.${currentLanguage}`),
 			radioValue: currentLanguage,
-			onValueChange: (value: string) => setLocale(value as "zh-CN" | "en"),
-			options: (["zh-CN", "en"] as const).map((lng) => ({
+			onValueChange: (value: string) => setLocale(value as "zh-CN" | "en" | "hu"),
+			options: (["zh-CN", "en", "hu"] as const).map((lng) => ({
 				value: lng,
 				label: t(`settings.languageOptions.${lng}`),
 				icon: undefined as ReactNode,

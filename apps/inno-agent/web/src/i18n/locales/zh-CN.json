@@ -1459,7 +1459,8 @@
 		"language": "界面语言",
 		"languageOptions": {
 			"zh-CN": "中文",
-			"en": "English"
+			"en": "English",
+			"hu": "Magyar"
 		},
 		"theme": "主题",
 		"followSystem": "跟随系统",

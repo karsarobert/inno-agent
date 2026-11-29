@@ -2,15 +2,16 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import zhCN from "./locales/zh-CN.json";
 import en from "./locales/en.json";
+import hu from "./locales/hu.json";
 import "../types/desktop-bridge.js";
 
 const STORAGE_KEY = "inno.locale";
-type SupportedLocale = "zh-CN" | "en";
+type SupportedLocale = "zh-CN" | "en" | "hu";
 
 function getInitialLocale(): SupportedLocale {
 	if (typeof window === "undefined") return "zh-CN";
 	const saved = window.localStorage.getItem(STORAGE_KEY);
-	if (saved === "zh-CN" || saved === "en") return saved;
+	if (saved === "zh-CN" || saved === "en" || saved === "hu") return saved;
 	return "zh-CN";
 }
 
@@ -27,6 +28,7 @@ void i18n.use(initReactI18next).init({
 	resources: {
 		"zh-CN": { translation: zhCN },
 		en: { translation: en },
+		hu: { translation: hu },
 	},
 	lng: initialLocale,
 	fallbackLng: "zh-CN",
@@ -34,7 +36,7 @@ void i18n.use(initReactI18next).init({
 	returnNull: false,
 });
 
-export function setLocale(lng: "zh-CN" | "en"): void {
+export function setLocale(lng: "zh-CN" | "en" | "hu"): void {
 	void i18n.changeLanguage(lng);
 	syncDocumentLang(lng);
 	if (typeof window !== "undefined") {
@@ -45,7 +47,7 @@ export function setLocale(lng: "zh-CN" | "en"): void {
 
 function syncDesktopCloseDialogCopy(locale: SupportedLocale): void {
 	if (typeof window === "undefined") return;
-	const resources = locale === "en" ? en : zhCN;
+	const resources = locale === "en" ? en : locale === "hu" ? hu : zhCN;
 	window.innoDesktop?.setCloseDialogCopy(resources.desktop.closeDialog);
 	window.innoDesktop?.setDesktopMenuCopy?.(resources.desktop.menu);
 }
