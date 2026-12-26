@@ -18,10 +18,10 @@ interface JobListItemProps {
 	onDelete: (job: ScheduledJob) => void;
 }
 
-function formatShortDate(iso?: string): string {
+function formatShortDate(iso: string | undefined, language: string): string {
 	if (!iso) return "";
 	try {
-		return new Date(iso).toLocaleString("zh-CN", {
+		return new Date(iso).toLocaleString(language, {
 			month: "numeric",
 			day: "numeric",
 			hour: "2-digit",
@@ -45,7 +45,7 @@ export function JobListItem({
 	onToggle,
 	onDelete,
 }: JobListItemProps) {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const isLearning = requiresCheckIn(job.taskType);
 	const requiredOccurrences = todayPlanJob?.occurrences.filter((occ) => occ.status !== "skipped") ?? [];
 	const completedCount = requiredOccurrences.filter((occ) => occ.status === "success").length;
@@ -69,11 +69,11 @@ export function JobListItem({
 					<span className="truncate text-sm font-medium text-[var(--inno-text)]">{job.name}</span>
 					{isLearning ? (
 						todayDone ? (
-							<span className="text-xs text-[var(--inno-success)]">· 今日已打卡</span>
+							<span className="text-xs text-[var(--inno-success)]">· {t("jobs.list.todayCheckedIn")}</span>
 						) : todayFailed ? (
-							<span className="text-xs text-[var(--inno-danger)]">· 今日执行失败</span>
+							<span className="text-xs text-[var(--inno-danger)]">· {t("jobs.list.todayFailed")}</span>
 						) : (
-							<span className="text-xs text-[var(--inno-text-subtle)]">· 计入打卡</span>
+							<span className="text-xs text-[var(--inno-text-subtle)]">· {t("jobs.list.countsTowardCheckIn")}</span>
 						)
 					) : null}
 				</div>
@@ -81,18 +81,20 @@ export function JobListItem({
 				<div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[var(--inno-text-subtle)]">
 					<span>{humanSchedule}</span>
 					<code className="font-mono text-xs">{job.cron}</code>
-					<span>下次：{job.enabled ? (job.nextRunAt ? formatShortDate(job.nextRunAt) : "-") : "已暂停"}</span>
+					<span>{t("jobs.nextRun", {
+						time: job.enabled ? (job.nextRunAt ? formatShortDate(job.nextRunAt, i18n.language) : "-") : t("jobs.filters.paused"),
+					})}</span>
 					{isLearning ? (
 						workspaceMissing ? (
-							<span className="text-[var(--inno-danger)]">工作区：已删除（需重新选择）</span>
+							<span className="text-[var(--inno-danger)]">{t("jobs.list.workspaceDeleted")}</span>
 						) : (
-							<span>工作区：{workspaceLabel || "默认工作区"}</span>
+							<span>{t("jobs.list.workspace", { name: workspaceLabel || t("jobs.list.defaultWorkspace") })}</span>
 						)
 					) : null}
-					{job.channel ? <span>推送：{job.channel}</span> : null}
+					{job.channel ? <span>{t("jobs.list.channel", { channel: job.channel })}</span> : null}
 					<span className="inline-flex items-center gap-1.5">
-						<span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
-						上次：{job.lastRunAt ? formatShortDate(job.lastRunAt) : t("jobs.never")}
+					<span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
+					{t("jobs.lastRun", { time: job.lastRunAt ? formatShortDate(job.lastRunAt, i18n.language) : t("jobs.never") })}
 					</span>
 				</div>
 			</div>

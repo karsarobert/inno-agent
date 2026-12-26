@@ -1007,7 +1007,27 @@
 			"currentStreak": "Current streak",
 			"total": "Total days",
 			"longestStreak": "Longest streak",
-			"error": "Action failed: {{message}}"
+			"error": "Action failed: {{message}}",
+			"today": "Today",
+			"todayDate": "{{date}} (today)",
+			"times": "{{count}} runs",
+			"legendLess": "Less",
+			"legendMore": "More",
+			"checkedIn": "Checked in",
+			"noTasksShort": "No tasks",
+			"inProgress": "In progress",
+			"partial": "Partially done",
+			"notCheckedIn": "Not checked in",
+			"tipCheckedIn": "Checked in · {{completed}}/{{total}} done",
+			"tipInProgress": "In progress · {{completed}}/{{total}} done",
+			"tipPartial": "Partially done · {{completed}}/{{total}}",
+			"tipRuns": "{{count}} runs completed",
+			"dayDoneSummary": "Today's learning check-in is complete",
+			"dayNoTasksHint": "No required learning tasks today. Use \"New\" in the top-right corner to add a study plan.",
+			"dayDoneNote": "Learning check-in completed for this day",
+			"dayNoRecords": "No learning tasks were run on this day",
+			"occPending": "Pending",
+			"occRunning": "Running"
 		},
 		"newJob": "New",
 		"empty": "No scheduled jobs.",
@@ -1138,6 +1158,31 @@
 			"startedReceipt": "Started \"{{name}}\" in a new conversation",
 			"autoStartedReceipt": "Countdown finished — running \"{{name}}\"",
 			"skippedReceipt": "Skipped this scheduled slot"
+		},
+		"tabs": {
+			"jobs": "Scheduled tasks",
+			"history": "Run history"
+		},
+		"filters": {
+			"all": "All",
+			"learning": "Learning check-in",
+			"reminder": "Reminders",
+			"paused": "Paused"
+		},
+		"noMatches": "No scheduled jobs match the filter",
+		"confirmDelete": "Delete scheduled job \"{{name}}\"? It will no longer run on schedule.",
+		"list": {
+			"todayCheckedIn": "Checked in today",
+			"todayFailed": "Run failed today",
+			"countsTowardCheckIn": "Counts toward check-in",
+			"workspaceDeleted": "Workspace: deleted (choose again)",
+			"workspace": "Workspace: {{name}}",
+			"defaultWorkspace": "Default workspace",
+			"channel": "Delivery: {{channel}}"
+		},
+		"run": {
+			"cannotRun": "Cannot run \"{{name}}\"",
+			"workspaceMissingDesc": "The workspace assigned to this job no longer exists. Pick another workspace when editing the job."
 		}
 	},
 	"plugins": {
@@ -2314,7 +2359,9 @@
 			"workspaceLoading": "Loading workspace files…",
 			"workspaceNoMatch": "No workspace files match this rule",
 			"removeBinding": "Remove binding"
-		}
+		},
+		"reconnect": "Reconnect",
+		"noModelSelected": "No model selected"
 	},
 	"question": {
 		"questions": "Questions",

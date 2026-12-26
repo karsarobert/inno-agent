@@ -1007,7 +1007,27 @@
 			"currentStreak": "当前连续",
 			"total": "累计天数",
 			"longestStreak": "最长连续",
-			"error": "操作失败：{{message}}"
+			"error": "操作失败：{{message}}",
+			"today": "今天",
+			"todayDate": "{{date}}（今天）",
+			"times": "{{count}}次",
+			"legendLess": "少",
+			"legendMore": "多",
+			"checkedIn": "已打卡",
+			"noTasksShort": "无任务",
+			"inProgress": "进行中",
+			"partial": "部分完成",
+			"notCheckedIn": "未打卡",
+			"tipCheckedIn": "已打卡 · 完成 {{completed}}/{{total}} 项",
+			"tipInProgress": "进行中 · 已完成 {{completed}}/{{total}} 项",
+			"tipPartial": "部分完成 · {{completed}}/{{total}} 项",
+			"tipRuns": "已完成 {{count}} 次执行",
+			"dayDoneSummary": "已完成今日打卡",
+			"dayNoTasksHint": "今日暂无必做学习任务，可点击右上角「新建」添加学习计划。",
+			"dayDoneNote": "当日已完成学习打卡",
+			"dayNoRecords": "当日无学习任务执行记录",
+			"occPending": "待执行",
+			"occRunning": "运行中"
 		},
 		"newJob": "新建",
 		"empty": "还没有定时任务。",
@@ -1138,6 +1158,31 @@
 			"startedReceipt": "已开启新对话执行「{{name}}」",
 			"autoStartedReceipt": "倒计时结束，已自动开始执行「{{name}}」",
 			"skippedReceipt": "已跳过本次学习计划时段"
+		},
+		"tabs": {
+			"jobs": "任务安排",
+			"history": "执行记录"
+		},
+		"filters": {
+			"all": "全部",
+			"learning": "学习打卡",
+			"reminder": "提醒推送",
+			"paused": "已暂停"
+		},
+		"noMatches": "没有符合条件的定时任务",
+		"confirmDelete": "确定删除定时任务「{{name}}」吗？删除后将不再按计划触发。",
+		"list": {
+			"todayCheckedIn": "今日已打卡",
+			"todayFailed": "今日执行失败",
+			"countsTowardCheckIn": "计入打卡",
+			"workspaceDeleted": "工作区：已删除（需重新选择）",
+			"workspace": "工作区：{{name}}",
+			"defaultWorkspace": "默认工作区",
+			"channel": "推送：{{channel}}"
+		},
+		"run": {
+			"cannotRun": "无法执行「{{name}}」",
+			"workspaceMissingDesc": "该任务指定的工作区已不存在，请在编辑任务中重新选择工作区。"
 		}
 	},
 	"plugins": {
@@ -2314,7 +2359,9 @@
 			"workspaceLoading": "正在加载工作区文件…",
 			"workspaceNoMatch": "工作区暂无匹配该规则的文件",
 			"removeBinding": "移除绑定"
-		}
+		},
+		"reconnect": "重新连接",
+		"noModelSelected": "未选择模型"
 	},
 	"question": {
 		"questions": "问题",

@@ -48,11 +48,11 @@ const defaultForm: JobFormState = {
 	enabled: true,
 };
 
-const FILTER_OPTIONS: Array<{ value: JobFilter; label: string }> = [
-	{ value: "all", label: "全部" },
-	{ value: "learning", label: "学习打卡" },
-	{ value: "reminder", label: "提醒推送" },
-	{ value: "paused", label: "已暂停" },
+const FILTER_OPTIONS: Array<{ value: JobFilter; labelKey: string }> = [
+	{ value: "all", labelKey: "jobs.filters.all" },
+	{ value: "learning", labelKey: "jobs.filters.learning" },
+	{ value: "reminder", labelKey: "jobs.filters.reminder" },
+	{ value: "paused", labelKey: "jobs.filters.paused" },
 ];
 
 function localJobDate(value: string, timeZone: string): string {
@@ -194,7 +194,7 @@ export function JobsPanel() {
 		const scheduledDate = isReminder && form.schedule.frequency === "once" ? form.schedule.date : undefined;
 		const workspaceId = isReminder ? "" : form.workspaceId.trim();
 		if (workspaceId && !workspaces.some((ws) => ws.id === workspaceId)) {
-			setFormError("原绑定工作区已不存在，请重新选择工作区后再保存。");
+			setFormError(t("jobs.form.missingWorkspaceError"));
 			return;
 		}
 		setFormError(null);
@@ -240,7 +240,7 @@ export function JobsPanel() {
 
 	async function handleDeleteJob(job: ScheduledJob): Promise<void> {
 		const confirmed = await promptConfirm({
-			message: `确定删除定时任务「${job.name}」吗？删除后将不再按计划触发。`,
+			message: t("jobs.confirmDelete", { name: job.name }),
 			confirmLabel: t("jobs.actions.delete"),
 			danger: true,
 		});
@@ -288,7 +288,7 @@ export function JobsPanel() {
 							onClick={() => setTab("jobs")}
 							className={workbenchPageTabClass(tab === "jobs")}
 						>
-							<span>任务安排</span>
+							<span>{t("jobs.tabs.jobs")}</span>
 							<WorkbenchPageTabCount count={state.jobs.length} />
 						</button>
 						<button
@@ -303,7 +303,7 @@ export function JobsPanel() {
 							}}
 							className={workbenchPageTabClass(tab === "history")}
 						>
-							<span>执行记录</span>
+							<span>{t("jobs.tabs.history")}</span>
 							<WorkbenchPageTabCount count={runs.length} />
 						</button>
 					</div>
@@ -387,7 +387,7 @@ export function JobsPanel() {
 											className={active ? "!font-semibold text-[var(--inno-text)]" : "!font-normal text-[var(--inno-text-subtle)]"}
 											onClick={() => setFilter(opt.value)}
 										>
-											{opt.label}
+											{t(opt.labelKey)}
 										</Button>
 									);
 								})}
@@ -398,7 +398,7 @@ export function JobsPanel() {
 									<JobsListSkeleton />
 								) : filteredJobs.length === 0 ? (
 									<div className="py-12 text-center text-xs text-[var(--inno-text-subtle)]">
-										{state.jobs.length === 0 ? t("jobs.empty") : "没有符合条件的定时任务"}
+										{state.jobs.length === 0 ? t("jobs.empty") : t("jobs.noMatches")}
 									</div>
 								) : (
 									filteredJobs.map((job) => {

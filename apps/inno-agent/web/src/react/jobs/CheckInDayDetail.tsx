@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Check, Circle, CircleAlert, SkipForward } from "lucide-react";
 import type { CheckInHistoryDay, CheckInOccurrence, CheckInStatus } from "../../../../src/shared/checkin-contract.js";
 import { Button } from "../ui/index.js";
@@ -16,9 +17,9 @@ interface CheckInDayDetailProps {
 	onSkipOccurrence?: (occurrence: CheckInOccurrence) => void;
 }
 
-function formatTime(iso: string, timezone: string): string {
+function formatTime(iso: string, timezone: string, language: string): string {
 	try {
-		return new Date(iso).toLocaleTimeString("zh-CN", {
+		return new Date(iso).toLocaleTimeString(language, {
 			timeZone: timezone,
 			hour: "2-digit",
 			minute: "2-digit",
@@ -47,6 +48,7 @@ export function CheckInDayDetail({
 	onRunOccurrence,
 	onSkipOccurrence,
 }: CheckInDayDetailProps) {
+	const { t, i18n } = useTranslation();
 	const isToday = selectedDate === today;
 
 	if (isToday && todayStatus) {
@@ -55,14 +57,14 @@ export function CheckInDayDetail({
 		const summaryText = todayStatus.dayStatus === "no_tasks"
 			? ""
 			: completed
-				? "已完成今日打卡"
-				: "进行中";
+				? t("jobs.checkIn.dayDoneSummary")
+				: t("jobs.checkIn.inProgress");
 
 		return (
 			<div className="mt-4 border-t border-[var(--inno-border)] pt-4">
 				<div className="mb-2.5 flex items-center justify-between gap-3">
 					<div className="flex items-center gap-2 text-xs">
-						<span className="text-sm font-semibold text-[var(--inno-text)]">{selectedDate}（今天）</span>
+						<span className="text-sm font-semibold text-[var(--inno-text)]">{t("jobs.checkIn.todayDate", { date: selectedDate })}</span>
 						{summaryText ? (
 							<span className={completed ? "text-[var(--inno-success)]" : "text-[var(--inno-text-subtle)]"}>
 								{summaryText}
@@ -79,7 +81,7 @@ export function CheckInDayDetail({
 				</div>
 
 				{occurrences.length === 0 ? (
-					<div className="py-1 text-xs text-[var(--inno-text-subtle)]">今日暂无必做学习任务，可点击右上角「新建」添加学习计划。</div>
+					<div className="py-1 text-xs text-[var(--inno-text-subtle)]">{t("jobs.checkIn.dayNoTasksHint")}</div>
 				) : (
 					<div className="flex flex-col gap-1">
 						{occurrences.map((occ) => {
@@ -96,20 +98,20 @@ export function CheckInDayDetail({
 										<div className="flex min-w-0 items-center gap-2.5">
 											<StatusIcon status={occ.status} />
 											<span className="shrink-0 font-mono tabular-nums text-[var(--inno-text-subtle)]">
-												{formatTime(occ.scheduledAt, timezone)}
+												{formatTime(occ.scheduledAt, timezone, i18n.language)}
 											</span>
 											<span className="truncate font-medium text-[var(--inno-text)]">{occ.jobName}</span>
 										</div>
 
 										<div className="flex shrink-0 items-center gap-2">
 											{occ.status === "success" ? (
-												<span className="text-[var(--inno-success)]">已完成</span>
+												<span className="text-[var(--inno-success)]">{t("jobs.checkIn.slotSuccess")}</span>
 											) : occ.status === "skipped" ? (
-												<span className="text-[var(--inno-text-subtle)]">已跳过</span>
+												<span className="text-[var(--inno-text-subtle)]">{t("jobs.checkIn.slotSkipped")}</span>
 											) : (
 												<>
 													<span className={occ.status === "error" ? "text-[var(--inno-danger)]" : "text-[var(--inno-text-subtle)]"}>
-														{occ.status === "error" ? "执行失败" : "待执行"}
+														{occ.status === "error" ? t("jobs.checkIn.slotFailed") : t("jobs.checkIn.occPending")}
 													</span>
 													{canRun ? (
 														<>
@@ -122,7 +124,7 @@ export function CheckInDayDetail({
 																	className="h-6 whitespace-nowrap px-2 text-xs"
 																>
 																	{isSkipping ? <Spinner size={12} /> : null}
-																	<span>跳过</span>
+																	<span>{t("jobs.pending.skip")}</span>
 																</Button>
 															) : null}
 															<Button
@@ -133,7 +135,7 @@ export function CheckInDayDetail({
 																className="h-6 whitespace-nowrap px-2 text-xs"
 															>
 																{isRunning ? <Spinner size={12} /> : null}
-																<span>{isRunning ? "运行中" : occ.status === "error" ? "重试" : "立即执行"}</span>
+																<span>{isRunning ? t("jobs.checkIn.occRunning") : occ.status === "error" ? t("jobs.checkIn.retry") : t("jobs.checkIn.runNow")}</span>
 															</Button>
 														</>
 													) : null}
@@ -163,7 +165,7 @@ export function CheckInDayDetail({
 				<div className="flex items-center gap-2 text-xs">
 					<span className="text-sm font-semibold text-[var(--inno-text)]">{selectedDate}</span>
 					<span className={checkedIn ? "text-[var(--inno-success)]" : "text-[var(--inno-text-subtle)]"}>
-						{checkedIn ? "已完成打卡" : count > 0 ? "部分完成" : "未打卡"}
+						{checkedIn ? t("jobs.checkIn.checkedIn") : count > 0 ? t("jobs.checkIn.partial") : t("jobs.checkIn.notCheckedIn")}
 					</span>
 				</div>
 				{total > 0 ? <CheckInProgressRing done={count} total={total} completed={checkedIn} /> : null}
@@ -171,7 +173,7 @@ export function CheckInDayDetail({
 
 			{!historyDay || historyDay.items.length === 0 ? (
 				<div className="py-1 text-xs text-[var(--inno-text-subtle)]">
-					{checkedIn ? "当日已完成学习打卡" : "当日无学习任务执行记录"}
+					{checkedIn ? t("jobs.checkIn.dayDoneNote") : t("jobs.checkIn.dayNoRecords")}
 				</div>
 			) : (
 				<div className="flex flex-col gap-1">
@@ -183,7 +185,7 @@ export function CheckInDayDetail({
 							<div className="flex min-w-0 items-center gap-2.5">
 								<StatusIcon status={item.status} />
 								<span className="shrink-0 font-mono tabular-nums text-[var(--inno-text-subtle)]">
-									{formatTime(item.scheduledAt, timezone)}
+									{formatTime(item.scheduledAt, timezone, i18n.language)}
 								</span>
 								<span className="truncate font-medium text-[var(--inno-text)]">{item.jobName}</span>
 							</div>
@@ -197,12 +199,12 @@ export function CheckInDayDetail({
 								}
 							>
 								{item.status === "success"
-									? "已完成"
+									? t("jobs.checkIn.slotSuccess")
 									: item.status === "error"
-										? "执行失败"
+										? t("jobs.checkIn.slotFailed")
 										: item.status === "skipped"
-											? "已跳过"
-											: "待执行"}
+											? t("jobs.checkIn.slotSkipped")
+											: t("jobs.checkIn.occPending")}
 							</span>
 						</div>
 					))}

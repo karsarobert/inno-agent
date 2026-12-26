@@ -1007,7 +1007,27 @@
 			"currentStreak": "Jelenlegi sorozat",
 			"total": "Napok összesen",
 			"longestStreak": "Leghosszabb sorozat",
-			"error": "A művelet sikertelen: {{message}}"
+			"error": "A művelet sikertelen: {{message}}",
+			"today": "Ma",
+			"todayDate": "{{date}} (ma)",
+			"times": "{{count}} futás",
+			"legendLess": "Kevesebb",
+			"legendMore": "Több",
+			"checkedIn": "Teljesítve",
+			"noTasksShort": "Nincs feladat",
+			"inProgress": "Folyamatban",
+			"partial": "Részben kész",
+			"notCheckedIn": "Nincs teljesítve",
+			"tipCheckedIn": "Teljesítve · {{completed}}/{{total}} kész",
+			"tipInProgress": "Folyamatban · {{completed}}/{{total}} kész",
+			"tipPartial": "Részben kész · {{completed}}/{{total}}",
+			"tipRuns": "{{count}} futás teljesítve",
+			"dayDoneSummary": "A mai tanulási teljesítés kész",
+			"dayNoTasksHint": "Mára nincs kötelező tanulási feladat. A jobb felső „Új” gombbal vehetsz fel tanulási tervet.",
+			"dayDoneNote": "Az erre a napra szóló tanulási teljesítés kész",
+			"dayNoRecords": "Ezen a napon nem futott tanulási feladat",
+			"occPending": "Végrehajtásra vár",
+			"occRunning": "Fut"
 		},
 		"newJob": "Új",
 		"empty": "Nincsenek ütemezett feladatok.",
@@ -1138,6 +1158,31 @@
 			"startedReceipt": "A(z) „{{name}}” új beszélgetésben elindítva",
 			"autoStartedReceipt": "A visszaszámlálás befejeződött – a(z) „{{name}}” futtatása",
 			"skippedReceipt": "Ez az ütemezett alkalom kihagyva"
+		},
+		"tabs": {
+			"jobs": "Feladatok",
+			"history": "Futtatási előzmények"
+		},
+		"filters": {
+			"all": "Összes",
+			"learning": "Napi tanulási teljesítés",
+			"reminder": "Emlékeztetők",
+			"paused": "Szüneteltetve"
+		},
+		"noMatches": "Nincs a szűrőnek megfelelő ütemezett feladat",
+		"confirmDelete": "Törlöd a(z) „{{name}}” ütemezett feladatot? Ezután már nem fut az ütemezés szerint.",
+		"list": {
+			"todayCheckedIn": "Mai teljesítés kész",
+			"todayFailed": "A mai futtatás sikertelen",
+			"countsTowardCheckIn": "Beszámít a napi teljesítésbe",
+			"workspaceDeleted": "Munkaterület: törölve (válassz újat)",
+			"workspace": "Munkaterület: {{name}}",
+			"defaultWorkspace": "Alapértelmezett munkaterület",
+			"channel": "Kézbesítés: {{channel}}"
+		},
+		"run": {
+			"cannotRun": "Nem futtatható: „{{name}}”",
+			"workspaceMissingDesc": "A feladathoz rendelt munkaterület már nem létezik. Szerkesztéskor válassz másikat."
 		}
 	},
 	"plugins": {
@@ -2314,7 +2359,9 @@
 			"workspaceLoading": "Munkaterület fájljainak betöltése…",
 			"workspaceNoMatch": "A munkaterületen nincs ennek a szabálynak megfelelő fájl",
 			"removeBinding": "Hozzárendelés eltávolítása"
-		}
+		},
+		"reconnect": "Újracsatlakozás",
+		"noModelSelected": "Nincs kiválasztott modell"
 	},
 	"question": {
 		"questions": "Kérdések",

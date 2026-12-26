@@ -11,6 +11,10 @@ import type { ScheduledJob } from "../../types/jobs.js";
 
 type Translate = TFunction | ((key: string, vars?: Record<string, unknown>) => string);
 
+function translate(t: Translate, key: string, vars?: Record<string, unknown>): string {
+	return (t as (k: string, v?: Record<string, unknown>) => string)(key, vars);
+}
+
 /** True when today's plan already settled this slot (success or skipped). */
 async function isSlotSettled(jobId: string, occurrenceId: string): Promise<boolean> {
 	try {
@@ -52,8 +56,8 @@ export async function runJobInConversation(job: ScheduledJob, t: Translate, occu
 				pushNotice({
 					id: `job-missing-workspace:${job.id}`,
 					tone: "danger",
-					title: `无法执行「${job.name}」`,
-					description: "该任务指定的工作区已不存在，请在编辑任务中重新选择工作区。",
+					title: translate(t, "jobs.run.cannotRun", { name: job.name }),
+					description: translate(t, "jobs.run.workspaceMissingDesc"),
 					duration: 5000,
 				});
 				return;
@@ -138,7 +142,7 @@ export async function runJobInConversation(job: ScheduledJob, t: Translate, occu
 			pushNotice({
 				id: `job-missing-workspace:${job.id}`,
 				tone: "danger",
-				title: `无法执行「${job.name}」`,
+				title: translate(t, "jobs.run.cannotRun", { name: job.name }),
 				description: raw,
 				duration: 5000,
 			});

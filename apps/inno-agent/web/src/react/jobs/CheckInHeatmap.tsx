@@ -1,4 +1,6 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import type { CheckInHistoryDay } from "../../../../src/shared/checkin-contract.js";
 import { Tooltip } from "../ui/index.js";
 
@@ -22,8 +24,13 @@ interface GridCell {
 	level: 0 | 1 | 2 | 3 | 4;
 }
 
-const WEEKDAY_LABELS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
-const SHORT_WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+// Weekday labels come from Intl per active locale instead of hardcoded Chinese.
+function weekdayLabels(language: string): { mondayFirst: string[]; sundayFirst: string[] } {
+	const fmt = new Intl.DateTimeFormat(language, { weekday: "short" });
+	// 2024-01-01 is a Monday; order stays Monday-first to match the 30-day grid.
+	const mondayFirst = Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 0, 1 + i)));
+	return { mondayFirst, sundayFirst: [mondayFirst[6]!, ...mondayFirst.slice(0, 6)] };
+}
 
 function parseDateKey(key: string): Date {
 	const [y, m, d] = key.split("-").map(Number);
@@ -48,31 +55,37 @@ function computeLevel(day: CheckInHistoryDay | undefined, mode: CheckInFilterMod
 	return 1;
 }
 
-function formatCellTooltip(cell: GridCell, today: string): { label: string; description: string } {
+function formatCellTooltip(cell: GridCell, today: string, t: TFunction): { label: string; description: string } {
 	const isToday = cell.key === today;
-	const label = isToday ? `${cell.key}（今天）` : cell.key;
+	const label = isToday ? t("jobs.checkIn.todayDate", { date: cell.key }) : cell.key;
 	const count = cell.day?.completedCount ?? 0;
 	const total = cell.day?.totalCount ?? 0;
 	const checkedIn = Boolean(cell.day?.checkedIn);
 	if (checkedIn) {
 		return {
 			label,
-			description: total > 0 ? `已打卡 · 完成 ${count}/${total} 项` : "已打卡",
+			description: total > 0
+				? t("jobs.checkIn.tipCheckedIn", { completed: count, total })
+				: t("jobs.checkIn.checkedIn"),
 		};
 	}
 	if (isToday) {
 		return {
 			label,
-			description: total > 0 ? `进行中 · 已完成 ${count}/${total} 项` : "今日暂无必做学习任务",
+			description: total > 0
+				? t("jobs.checkIn.tipInProgress", { completed: count, total })
+				: t("jobs.checkIn.noTasks"),
 		};
 	}
 	if (count > 0) {
 		return {
 			label,
-			description: total > 0 ? `部分完成 · ${count}/${total} 项` : `已完成 ${count} 次执行`,
+			description: total > 0
+				? t("jobs.checkIn.tipPartial", { completed: count, total })
+				: t("jobs.checkIn.tipRuns", { count }),
 		};
 	}
-	return { label, description: "未打卡" };
+	return { label, description: t("jobs.checkIn.notCheckedIn") };
 }
 
 function cellLevelStyle(level: 0 | 1 | 2 | 3 | 4): string {
@@ -98,7 +111,13 @@ export function CheckInHeatmap({
 	historyByDate,
 	onSelectDate,
 }: CheckInHeatmapProps) {
+	const { t, i18n } = useTranslation();
 	const todayDate = useMemo(() => parseDateKey(today), [today]);
+	const weekdays = useMemo(() => weekdayLabels(i18n.language), [i18n.language]);
+	const monthShort = useMemo(() => {
+		const fmt = new Intl.DateTimeFormat(i18n.language, { month: "short" });
+		return (month: number) => fmt.format(new Date(2024, month, 1));
+	}, [i18n.language]);
 
 	const yearWeeks = useMemo(() => {
 		// Anchor the right edge to the Sunday of the current week so `today` is
@@ -181,8 +200,8 @@ export function CheckInHeatmap({
 					const total = cell.day?.totalCount ?? 0;
 					const checkedIn = Boolean(cell.day?.checkedIn);
 					const statusLabel = isToday
-						? checkedIn ? "已打卡" : total === 0 ? "无任务" : "进行中"
-						: checkedIn ? "已打卡" : count > 0 ? "部分完成" : "未打卡";
+						? checkedIn ? t("jobs.checkIn.checkedIn") : total === 0 ? t("jobs.checkIn.noTasksShort") : t("jobs.checkIn.inProgress")
+						: checkedIn ? t("jobs.checkIn.checkedIn") : count > 0 ? t("jobs.checkIn.partial") : t("jobs.checkIn.notCheckedIn");
 
 					return (
 						<button
@@ -197,7 +216,7 @@ export function CheckInHeatmap({
 						>
 							<div className="flex w-full items-center justify-between">
 								<span className="text-xs font-medium text-[var(--inno-text)]">
-									{isToday ? "今天" : SHORT_WEEKDAYS[cell.date.getDay()]}
+									{isToday ? t("jobs.checkIn.today") : weekdays.sundayFirst[cell.date.getDay()]}
 								</span>
 								<span className={`h-2.5 w-2.5 rounded-[3px] ${cellLevelStyle(cell.level)}`} />
 							</div>
@@ -206,7 +225,7 @@ export function CheckInHeatmap({
 									{cell.date.getMonth() + 1}/{cell.date.getDate()}
 								</div>
 								<div className={`mt-0.5 text-xs font-medium ${checkedIn ? "text-[var(--inno-success)]" : "text-[var(--inno-text-muted)]"}`}>
-									{statusLabel} · {count}次
+									{statusLabel} · {t("jobs.checkIn.times", { count })}
 								</div>
 							</div>
 						</button>
@@ -220,7 +239,7 @@ export function CheckInHeatmap({
 		return (
 			<div>
 				<div className="mb-1.5 grid grid-cols-7 gap-1.5 text-center text-xs text-[var(--inno-text-subtle)] select-none">
-					{WEEKDAY_LABELS.map((label) => (
+					{weekdays.mondayFirst.map((label) => (
 						<span key={label}>{label}</span>
 					))}
 				</div>
@@ -232,7 +251,7 @@ export function CheckInHeatmap({
 						const count = cell.day?.completedCount ?? 0;
 						const onDarkFill = cell.level >= 3;
 
-						const tip = formatCellTooltip(cell, today);
+						const tip = formatCellTooltip(cell, today, t);
 						return (
 							<Tooltip key={cell.key} label={tip.label} description={tip.description} side="top">
 								<button
@@ -243,9 +262,9 @@ export function CheckInHeatmap({
 									} ${onDarkFill ? "text-[var(--inno-primary-fg)]" : "text-[var(--inno-text)]"}`}
 								>
 									<span className="font-medium tabular-nums">
-										{isToday ? "今天" : `${cell.date.getMonth() + 1}/${cell.date.getDate()}`}
+										{isToday ? t("jobs.checkIn.today") : `${cell.date.getMonth() + 1}/${cell.date.getDate()}`}
 									</span>
-									{count > 0 ? <span className="tabular-nums opacity-85">{count}次</span> : null}
+									{count > 0 ? <span className="tabular-nums opacity-85">{t("jobs.checkIn.times", { count })}</span> : null}
 								</button>
 							</Tooltip>
 						);
@@ -276,7 +295,7 @@ export function CheckInHeatmap({
 										/>
 									);
 								}
-								const tip = formatCellTooltip(cell, today);
+								const tip = formatCellTooltip(cell, today, t);
 								return (
 									<Tooltip key={cell.key} label={tip.label} description={tip.description} side="top">
 										<button
@@ -302,18 +321,18 @@ export function CheckInHeatmap({
 							if (show) lastMonth = m;
 							return (
 								<div key={wIdx} className="overflow-visible whitespace-nowrap">
-									{show ? `${m + 1}月` : ""}
+									{show ? monthShort(m) : ""}
 								</div>
 							);
 						})}
 					</div>
 
 					<div className="hidden shrink-0 items-center gap-1 text-xs text-[var(--inno-text-subtle)] sm:flex">
-						<span>少</span>
+						<span>{t("jobs.checkIn.legendLess")}</span>
 						{([0, 1, 2, 3, 4] as const).map((lv) => (
 							<span key={lv} className={`inline-block h-2.5 w-2.5 rounded-[2px] ${cellLevelStyle(lv)}`} />
 						))}
-						<span>多</span>
+						<span>{t("jobs.checkIn.legendMore")}</span>
 					</div>
 				</div>
 			</div>
