@@ -107,11 +107,11 @@ function writePins(workspaceId: string | null, pins: string[]): void {
 }
 
 /**
- * Workspace start page ("起始页"):
+ * Workspace start page (the start tab):
  * - Minimal workspace switcher + refresh header
- * - Standalone "随便问问" composer card
- * - "打开" launchpad rows (Terminal / Auxiliary Chat / Upload / New)
- * - "最近文件" with subdued drafts/pins, search, directory dropdown & single-row type filters
+ * - Standalone quick-question (btw) composer card
+ * - "Open" launchpad rows (Terminal / Upload / New)
+ * - "Recent files" with subdued drafts/pins, search, directory dropdown & single-row type filters
  */
 export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: () => void; treeOpen?: boolean } = {}) {
 	const { t, i18n } = useTranslation();
@@ -337,7 +337,8 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 			return;
 		}
 		const suffix = Date.now().toString().slice(-4);
-		const name = mode === "md" ? `笔记-${suffix}.md` : `script_${suffix}.py`;
+		const notePrefix = t("workspaceStart.noteFilePrefix", "note-");
+		const name = mode === "md" ? `${notePrefix}${suffix}.md` : `script_${suffix}.py`;
 		const parentPath = scope === "current" && folderFilter ? folderFilter : "";
 		const targetPath = parentPath ? `${parentPath}/${name}` : name;
 		try {
@@ -501,8 +502,8 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 						<IconButton
 							size="compact"
 							variant="ghost"
-							aria-label={isPinned ? "取消置顶" : "置顶"}
-							title={isPinned ? "取消置顶" : "置顶"}
+							aria-label={isPinned ? t("sidebar.unpin") : t("sidebar.pin")}
+							title={isPinned ? t("sidebar.unpin") : t("sidebar.pin")}
 							className="h-7 w-7"
 							onClick={(event) => {
 								event.stopPropagation();
@@ -659,13 +660,13 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 										void submitStartBtw();
 									}
 								}}
-								placeholder="随便问问，检索全局文件与历史对话…"
-								aria-label="随便问问"
+								placeholder={t("workspaceStart.btwPlaceholder")}
+								aria-label={t("btw.title")}
 								className="w-full min-w-0 bg-transparent text-sm text-[var(--inno-text)] outline-none placeholder:text-[var(--inno-text-subtle)]"
 							/>
 							<div className="flex items-center justify-between gap-2">
 								<div className="flex min-w-0 items-center gap-2">
-									<Tooltip label="开启后可只读检索全局工作区文件、历史会话与知识库，不会修改任何文件" tier="info">
+									<Tooltip label={t("btw.investigateHint")} tier="info">
 										<button
 											type="button"
 											aria-pressed={btwInvestigate}
@@ -677,7 +678,7 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 											onClick={() => setBtwInvestigate((prev) => !prev)}
 										>
 											<Sparkles size={12} aria-hidden="true" />
-											<span>{btwInvestigate ? "全局调查" : "纯快问"}</span>
+											<span>{btwInvestigate ? t("btw.investigateOn") : t("btw.investigateOff")}</span>
 										</button>
 									</Tooltip>
 									{recentBtwTab && recentBtwTab.exchanges[0]?.question ? (
@@ -686,7 +687,7 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 											className="min-w-0 truncate text-xs text-[var(--inno-text-subtle)] transition-colors hover:text-[var(--inno-text)] hover:underline"
 											onClick={openDockedBtw}
 										>
-											继续：{recentBtwTab.exchanges[0].question}
+											{t("workspaceStart.btwContinue", { question: recentBtwTab.exchanges[0].question })}
 										</button>
 									) : null}
 								</div>
@@ -703,9 +704,9 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 						</div>
 					</section>
 
-					{/* Section 1: "打开" — 3 Clean Launchpad Rows (borderless soft-pill actions) */}
-					<section aria-label="打开" className="flex flex-col gap-2">
-						<h3 className="text-sm font-semibold text-[var(--inno-text)]">打开</h3>
+					{/* Section 1: "Open" — 3 Clean Launchpad Rows (borderless soft-pill actions) */}
+					<section aria-label={t("workspaceStart.launchpadOpen")} className="flex flex-col gap-2">
+						<h3 className="text-sm font-semibold text-[var(--inno-text)]">{t("workspaceStart.launchpadOpen")}</h3>
 						<div className="flex flex-col gap-0.5">
 							<div className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[var(--inno-surface-muted)]/60">
 								<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--inno-surface-muted)] text-[var(--inno-text-muted)]">
@@ -713,7 +714,7 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 								</span>
 								<div className="min-w-0 flex-1">
 									<div className="flex items-center gap-1.5">
-										<span className="truncate text-sm font-medium text-[var(--inno-text)]">终端</span>
+										<span className="truncate text-sm font-medium text-[var(--inno-text)]">{t("terminal.title")}</span>
 										{terminalTabs.length > 0 ? (
 											<span className="inline-flex items-center gap-1 text-xs text-[var(--inno-text-subtle)]">
 												<span className="h-1.5 w-1.5 rounded-full bg-[var(--inno-success)]" aria-hidden="true" />
@@ -721,17 +722,17 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 											</span>
 										) : null}
 									</div>
-									<p className="mt-0.5 truncate text-xs text-[var(--inno-text-subtle)]">运行命令和查看输出。</p>
+									<p className="mt-0.5 truncate text-xs text-[var(--inno-text-subtle)]">{t("workspaceStart.terminalHint")}</p>
 								</div>
 								<Button
 									size="xs"
 									variant="ghost"
 									shape="pill"
-									aria-label="打开终端"
+									aria-label={t("workspaceStart.openTerminal")}
 									className="min-w-[64px] shrink-0 bg-[var(--inno-surface-muted)] px-3 text-[var(--inno-text)] hover:bg-[var(--inno-sidebar-active)]"
 									onClick={openWorkspaceTerminal}
 								>
-									打开
+									{t("workspaceStart.actionOpen")}
 								</Button>
 							</div>
 
@@ -740,18 +741,18 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 									<Upload size={18} strokeWidth={1.75} aria-hidden="true" />
 								</span>
 								<div className="min-w-0 flex-1">
-									<div className="truncate text-sm font-medium text-[var(--inno-text)]">上传文件</div>
-									<p className="mt-0.5 truncate text-xs text-[var(--inno-text-subtle)]">从本机选择文件添加到当前工作区。</p>
+									<div className="truncate text-sm font-medium text-[var(--inno-text)]">{t("workspaceStart.uploadFiles")}</div>
+									<p className="mt-0.5 truncate text-xs text-[var(--inno-text-subtle)]">{t("workspaceStart.uploadHint")}</p>
 								</div>
 								<Button
 									size="xs"
 									variant="ghost"
 									shape="pill"
-									aria-label="上传文件"
+									aria-label={t("workspaceStart.uploadFiles")}
 									className="min-w-[64px] shrink-0 bg-[var(--inno-surface-muted)] px-3 text-[var(--inno-text)] hover:bg-[var(--inno-sidebar-active)]"
 									onClick={() => uploadInputRef.current?.click()}
 								>
-									上传
+									{t("workspaceStart.actionUpload")}
 								</Button>
 							</div>
 
@@ -760,8 +761,8 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 									<FilePlus2 size={18} strokeWidth={1.75} aria-hidden="true" />
 								</span>
 								<div className="min-w-0 flex-1">
-									<div className="truncate text-sm font-medium text-[var(--inno-text)]">新建</div>
-									<p className="mt-0.5 truncate text-xs text-[var(--inno-text-subtle)]">创建文档、代码文件或文件夹。</p>
+									<div className="truncate text-sm font-medium text-[var(--inno-text)]">{t("common.new")}</div>
+									<p className="mt-0.5 truncate text-xs text-[var(--inno-text-subtle)]">{t("workspaceStart.createHint")}</p>
 								</div>
 								<DropdownMenu>
 									<DropdownMenuTrigger asChild>
@@ -771,26 +772,26 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 											shape="pill"
 											className="min-w-[64px] shrink-0 gap-0.5 bg-[var(--inno-surface-muted)] px-3 text-[var(--inno-text)] hover:bg-[var(--inno-sidebar-active)]"
 										>
-											<span>新建</span>
+											<span>{t("common.new")}</span>
 											<ChevronDown size={12} className="text-[var(--inno-text-subtle)]" aria-hidden="true" />
 										</Button>
 									</DropdownMenuTrigger>
 									<DropdownMenuContent align="end" sideOffset={4} className="min-w-[152px]">
-										<DropdownMenuItem onSelect={() => void handleCreateQuickItem("md")}>Markdown 文档</DropdownMenuItem>
-										<DropdownMenuItem onSelect={() => void handleCreateQuickItem("code")}>代码文件 (.py)</DropdownMenuItem>
-										<DropdownMenuItem onSelect={() => void handleCreateQuickItem("dir")}>新建文件夹</DropdownMenuItem>
+										<DropdownMenuItem onSelect={() => void handleCreateQuickItem("md")}>{t("workspaceStart.newMarkdown")}</DropdownMenuItem>
+										<DropdownMenuItem onSelect={() => void handleCreateQuickItem("code")}>{t("workspaceStart.newCodeFile")}</DropdownMenuItem>
+										<DropdownMenuItem onSelect={() => void handleCreateQuickItem("dir")}>{t("workspaceStart.newFolder")}</DropdownMenuItem>
 										<DropdownMenuSeparator />
-										<DropdownMenuItem onSelect={openNewTerminalTab}>新建终端</DropdownMenuItem>
+										<DropdownMenuItem onSelect={openNewTerminalTab}>{t("terminal.newTab")}</DropdownMenuItem>
 									</DropdownMenuContent>
 								</DropdownMenu>
 							</div>
 						</div>
 					</section>
 
-					{/* Section 2: "最近文件" — Minimal search + single unified filter dropdown */}
+					{/* Section 2: "Recent files" — Minimal search + single unified filter dropdown */}
 					<div className="flex flex-col gap-3 border-t border-[var(--inno-border)] pt-5">
 						<div className="flex items-baseline gap-2">
-							<h3 className="text-sm font-semibold text-[var(--inno-text)]">最近文件</h3>
+							<h3 className="text-sm font-semibold text-[var(--inno-text)]">{t("workspaceStart.recent")}</h3>
 							<span className="text-xs tabular-nums text-[var(--inno-text-subtle)]">
 								{t("workspaceStart.fileCount", { count: recent.length })}
 							</span>
@@ -831,7 +832,7 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 										</button>
 										<button
 											type="button"
-											aria-label={`取消置顶 ${entry.label}`}
+											aria-label={t("workspaceStart.unpinEntry", { name: entry.label })}
 											className="flex h-4 w-4 items-center justify-center rounded opacity-50 transition-opacity hover:opacity-100"
 											onClick={() => togglePin(entry.key)}
 										>
@@ -851,14 +852,14 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 										value={query}
 										onChange={(event) => setQuery(event.target.value)}
 										aria-label={t("workspaceStart.search")}
-										placeholder="搜索文件…"
+										placeholder={t("workspaceStart.searchFiles")}
 										className="min-w-0 flex-1 bg-transparent text-sm text-[var(--inno-text)] outline-none placeholder:text-[var(--inno-text-subtle)]"
 									/>
 									{query ? (
 										<IconButton
 											size="compact"
 											variant="ghost"
-											aria-label="清空搜索"
+											aria-label={t("common.clearSearch")}
 											onClick={() => setQuery("")}
 										>
 											<X size={13} aria-hidden="true" />
@@ -871,18 +872,18 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 										<Button
 											variant="secondary"
 											size="sm"
-											aria-label="筛选"
+											aria-label={t("workspaceStart.filter")}
 											className={activeFilterCount > 0 ? "bg-[var(--inno-surface-muted)] border-[var(--inno-border-strong)]" : ""}
 										>
 											<SlidersHorizontal size={13} className="shrink-0" aria-hidden="true" />
-											<span>筛选</span>
+											<span>{t("workspaceStart.filter")}</span>
 											{activeFilterCount > 0 ? (
 												<span className="tabular-nums text-[var(--inno-text-subtle)]">{activeFilterCount}</span>
 											) : null}
 										</Button>
 									</DropdownMenuTrigger>
 									<DropdownMenuContent align="end" sideOffset={4} className="max-h-[360px] min-w-[188px] overflow-y-auto">
-										<DropdownMenuLabel>范围</DropdownMenuLabel>
+										<DropdownMenuLabel>{t("workspaceStart.filterScope")}</DropdownMenuLabel>
 										<DropdownMenuItem onSelect={() => setScope("current")}>
 											<span className="flex-1 truncate">{t("workspaceStart.scopeCurrent")}</span>
 											{scope === "current" ? <Check size={14} className="shrink-0" /> : null}
@@ -898,11 +899,11 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 										</DropdownMenuItem>
 
 										<DropdownMenuSeparator />
-										<DropdownMenuLabel>类型</DropdownMenuLabel>
+										<DropdownMenuLabel>{t("workspaceStart.filterType")}</DropdownMenuLabel>
 										{FILE_FILTERS.map((value) => (
 											<DropdownMenuItem key={value} onSelect={() => setKind(value)}>
 												<span className="flex-1 truncate">
-													{t(`workspaceStart.types.${value}`, value === "code" ? "代码" : value)}
+													{t(`workspaceStart.types.${value}`, value)}
 												</span>
 												{kind === value ? <Check size={14} className="shrink-0" /> : null}
 											</DropdownMenuItem>
@@ -911,9 +912,9 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 										{scope === "current" && topFolders.length > 0 ? (
 											<>
 												<DropdownMenuSeparator />
-												<DropdownMenuLabel>目录</DropdownMenuLabel>
+												<DropdownMenuLabel>{t("workspaceStart.filterFolder")}</DropdownMenuLabel>
 												<DropdownMenuItem onSelect={() => setFolderFilter(null)}>
-													<span className="flex-1 truncate">全部目录</span>
+													<span className="flex-1 truncate">{t("workspaceStart.allFolders")}</span>
 													{folderFilter === null ? <Check size={14} className="shrink-0" /> : null}
 												</DropdownMenuItem>
 												{topFolders.map((dir) => (
@@ -939,7 +940,7 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 														setFolderFilter(null);
 													}}
 												>
-													<span className="flex-1 truncate text-[var(--inno-text-muted)]">重置筛选</span>
+													<span className="flex-1 truncate text-[var(--inno-text-muted)]">{t("workspaceStart.resetFilters")}</span>
 												</DropdownMenuItem>
 											</>
 										) : null}
@@ -965,7 +966,7 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 											size="compact"
 											onClick={() => setKind("all")}
 										>
-											<span>{t(`workspaceStart.types.${kind}`, kind === "code" ? "代码" : kind)}</span>
+											<span>{t(`workspaceStart.types.${kind}`, kind)}</span>
 											<X size={11} aria-hidden="true" />
 										</Button>
 									) : null}
@@ -1012,7 +1013,7 @@ export function WorkspaceStartPage({ onToggleTree, treeOpen }: { onToggleTree?: 
 										{state.loading
 											? t("workspaceStart.loading")
 											: folderFilter && !query.trim() && kind === "all"
-												? `文件夹「${folderFilter}/」暂无文件，可直接拖入文件到此页面或点击上方「上传文件」`
+												? t("workspaceStart.folderEmpty", { folder: folderFilter })
 												: t(query.trim() || kind !== "all" || folderFilter ? "workspaceStart.noMatches" : "workspaceStart.empty")}
 									</p>
 								</div>

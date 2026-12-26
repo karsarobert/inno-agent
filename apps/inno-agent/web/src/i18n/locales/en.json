@@ -110,7 +110,14 @@
 		"recent": "Recent files",
 		"fileCount": "{{count}} files",
 		"fileType": "File type",
-		"types": { "all": "All", "doc": "Documents", "ppt": "Slides", "xls": "Sheets", "image": "Images", "code": "Code" },
+		"types": {
+			"all": "All",
+			"doc": "Documents",
+			"ppt": "Slides",
+			"xls": "Sheets",
+			"image": "Images",
+			"code": "Code"
+		},
 		"newFolder": "New folder",
 		"folderNameLabel": "Folder name",
 		"folderNamePlaceholder": "Enter folder name…",
@@ -149,7 +156,29 @@
 		"noRecent": "No recent files in this workspace yet. Try All workspaces.",
 		"aiActivity": "AI file activity",
 		"aiActivityHint": "Filter files with recorded conversation writes in the current workspace.",
-		"activityFailed": "AI file activity could not be loaded. Use Refresh above to retry."
+		"activityFailed": "AI file activity could not be loaded. Use Refresh above to retry.",
+		"actionOpen": "Open",
+		"actionUpload": "Upload",
+		"allFolders": "All folders",
+		"btwContinue": "Continue: {{question}}",
+		"btwPlaceholder": "Ask a quick question — search global files and past chats…",
+		"createHint": "Create documents, code files or folders.",
+		"filter": "Filter",
+		"filterFolder": "Folder",
+		"filterScope": "Scope",
+		"filterType": "Type",
+		"folderEmpty": "The folder \"{{folder}}/\" has no files yet. Drag files onto this page or use Upload files above.",
+		"launchpadOpen": "Open",
+		"newCodeFile": "Code file (.py)",
+		"newMarkdown": "Markdown document",
+		"noteFilePrefix": "note-",
+		"openTerminal": "Open terminal",
+		"resetFilters": "Reset filters",
+		"searchFiles": "Search files…",
+		"terminalHint": "Run commands and view output.",
+		"unpinEntry": "Unpin {{name}}",
+		"uploadFiles": "Upload files",
+		"uploadHint": "Choose files from this computer to add to the current workspace."
 	},
 	"contextUsage": {
 		"title": "Context usage",
@@ -1347,21 +1376,21 @@
 		"loaded": "Loaded"
 	},
 	"settings": {
-    "thinking": {
-      "level": "Reasoning effort (optional)",
-      "default": "Default (keep existing behavior)",
-      "hint": "Enable “Supports reasoning” to use this setting. The options come from the model capability table and list only what the model supports; models missing from it show the generic levels, and what works depends on the model, provider and API type. This is the model's default level: conversations use it until a chat level is set, and background tasks (skill selection, knowledge base) use it too. Some models do not allow effort control or disabling reasoning.",
-      "levels": {
-        "off": "Off",
-        "on": "On",
-        "minimal": "Minimal",
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "xhigh": "Extra high",
-        "max": "Maximum"
-      }
-    },
+		"thinking": {
+			"level": "Reasoning effort (optional)",
+			"default": "Default (keep existing behavior)",
+			"hint": "Enable “Supports reasoning” to use this setting. The options come from the model capability table and list only what the model supports; models missing from it show the generic levels, and what works depends on the model, provider and API type. This is the model's default level: conversations use it until a chat level is set, and background tasks (skill selection, knowledge base) use it too. Some models do not allow effort control or disabling reasoning.",
+			"levels": {
+				"off": "Off",
+				"on": "On",
+				"minimal": "Minimal",
+				"low": "Low",
+				"medium": "Medium",
+				"high": "High",
+				"xhigh": "Extra high",
+				"max": "Maximum"
+			}
+		},
 		"title": "Settings",
 		"aboutOverview": "Overview",
 		"refresh": "Refresh",
